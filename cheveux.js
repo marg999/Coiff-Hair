@@ -58,7 +58,7 @@ function compute(i){
       else{const a=(j-9)/20*PI*3-PI/2,q=R1+.03*k.r,n=cos(a),b=sin(a);put(j,r[0]*EX*1.28+ax[0]*k.vx*.32+u[0]*q*n+r[0]*q*b,r[1]*EY*1.28+u[1]*q*n+r[1]*q*b,r[2]*EZ*1.28+ax[2]*k.vx*.32+u[2]*q*n+r[2]*q*b)}}
     return}
   if(m==='lache'||m==='fr'||m==='meche'){
-    const fr=m==='fr',cv=m==='meche'?max(cu,.55):cu,L=fr?.78+k.r*.1:(m==='meche'?min(total(k,s),1.5+k.r*1.6):total(k,s))*(1-.22*cv),ds=L/(SN-1);
+    const fr=m==='fr',cv=m==='meche'?max(cu,.55):cu,L=fr?s.fl||.78+k.r*.1:(m==='meche'?min(total(k,s),1.5+k.r*1.6):total(k,s))*(1-.22*cv),ds=L/(SN-1);
     marche(k,L,off,fr,bac,cv,MB);
     const w0=!fr&&!bac?clamp((cv-.22)*2.1,0,.97):0;let gb=null;
     if(w0>0){const c=CLU[k.cl],Lg=round1(L),ky=Lg+H.sty+H.cape+round1(cv);if(c.key!==ky){c.key=ky;c.buf=c.buf||new Float32Array(SN*3);marche(c,Lg,.10+cv*.06,0,0,cv,c.buf)}gb=c.buf}

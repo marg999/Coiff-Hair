@@ -367,7 +367,7 @@ void main(){vec3 T=normalize(vT),V=normalize(cameraPosition-vP),N=normalize(vN);
  const row=(i,st,L,s)=>{const o=i*SN*3,r=i*TW*4;for(let j=0;j<SN;j++){const b=o+j*3,q=r+j*8;dP[q]=P[b];dP[q+1]=P[b+1];dP[q+2]=P[b+2];if(j<SN-1){const a=j?b-3:b,c=b+3,d=j<SN-2?b+6:c;for(let h=0;h<3;h++)dP[q+4+h]=(9*(P[b+h]+P[c+h])-P[a+h]-P[d+h])/16}}
   const lib=st==='lache'||st==='fr'||st==='meche'||st==='hom',rol=s.rol&&st!=='fr',cu=s.curl,ri=lib&&!rol?ss(.3,.75,cu):0,wa=lib&&!rol?ss(.05,.4,cu)*(1-ri):0,q=r+FW*4,kn=s.kn?1:0;
   dP[q]=L;dP[q+1]=idc(rol?'rol'+K[i].ro:styleOf(K[i]).join())+min(.98,ri);dP[q+2]=lib&&!rol?(1-ri)*(.62-.25*wa):0;dP[q+3]=lib&&!rol?min(.98,ri+wa*.45):1;
-  dP[q+4]=rol?.07:st==='afro'?.085:st==='box'?.018:st==='bun'?.05:lib?.030+.012*ri+.02*wa:.040;dP[q+5]=(st==='afro'?.05:st==='box'?.002:.007+.005*ri+.004*wa)+kn*.022;dP[q+6]=st==='hom'&&L<.115?0:.0082*(st==='hom'&&L<.2?.8:1);dP[q+7]=lib&&st!=='hom'&&st!=='fr'&&!rol?1:st==='braid'||st==='afr'?.5:st==='tail'?1:0;sale=1};
+  dP[q+4]=rol?.07:st==='afro'?.085:st==='box'?.018:st==='bun'?.05:lib?.030+.012*ri+.02*wa:.040;dP[q+5]=(st==='afro'?.05:st==='box'?.002:.007+.005*ri+.004*wa)+kn*.013;dP[q+6]=st==='hom'&&L<.115?0:.0082*(st==='hom'&&L<.2?.8:1);dP[q+7]=lib&&st!=='hom'&&st!=='fr'&&!rol?1:st==='braid'||st==='afr'?.5:st==='tail'?1:0;sale=1};
  const colr=(i,j,r,g,b,w,c)=>{const q=(i*SN+j)*4;dC[q]=r;dC[q+1]=g;dC[q+2]=b;dC[q+3]=round(clamp(w,0,1)*100)+clamp(c,0,1)*.98};
  const DR=[[.3843,.7206,.5765,.26],[-.5534,.3522,.7547,.21],[0,.24,-.97,.21],[.99,.1,-.1,.21],[-.99,.1,-.1,.21]],O2=new Float32Array(D.length),tq=new THREE.Quaternion(),tv=new THREE.Vector3();
  function ombre(){D.fill(0);let nv=0;for(let i=0;i<N;i++)if(dP[(i*TW+FW+1)*4+2]>0)nv++;const pw=NF/max(1,N)*.0082/(cs*cs);

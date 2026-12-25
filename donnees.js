@@ -26,7 +26,7 @@ const SHOP=[
 const BASED={mur:'Mur uni',sol:'Parquet',mir:'Miroir rond',fau:'Fauteuil prune'};
 /* outils à améliorer : 3 niveaux */
 const OUTILS=[['brosse','Brosse','Démêler'],['bain','Bac à shampoing','Mousse, massage, masque et rinçage'],['sechoir','Sèche-cheveux','Sécher et brushing'],['ciseaux','Ciseaux','Couper'],['pinceau','Pinceau','Couleur, mèches et balayage'],['fer','Fer à coiffer','Lisser, onduler, boucler']],OPRIX=[90,240,520];
-const OUT={demeler:'brosse',gomme:'brosse',mousse:'bain',massage:'bain',rincer:'bain',masque:'bain',rincer2:'bain',secher:'sechoir',brushing:'sechoir',couper:'ciseaux',barbe:'ciseaux',couleur:'pinceau',maquillage:'pinceau',ongles:'pinceau',lisser:'fer',wavy:'fer',bigoudis:'fer'};
+const OUT={demeler:'brosse',gomme:'brosse',mousse:'bain',massage:'bain',rincer:'bain',masque:'bain',rincer2:'bain',secher:'sechoir',brushing:'sechoir',couper:'ciseaux',barbe:'ciseaux',frange:'ciseaux',couleur:'pinceau',maquillage:'pinceau',ongles:'pinceau',lisser:'fer',wavy:'fer',bigoudis:'fer'};
 const EQUIPE=[['Camille',250],['Mehdi',600]],FORM=[180,420];
 const NOMSH=['Lucas','Adam','Noah','Karim','Gabin','Malo','Yanis','Théo','Ibrahim','Raphaël','Enzo','Samir','Jules','Léon','Hugo'];
 const MKZ={lev:['Lèvres',[['Rouge','#c8102e'],['Rose','#e8588f'],['Nude','#b9705f'],['Prune','#7a2348'],['Corail','#f0644a']]],fard:['Paupières',[['Rose','#e889b8'],['Doré','#d9a441'],['Bleu','#4f86e0'],['Violet','#8a5bc9'],['Fumé','#3f3640']]],joue:['Joues',[['Pêche','#f59a7a'],['Rose','#f2608a'],['Bronze','#b8683f']]]};
@@ -51,6 +51,7 @@ const ALL=[
 ['forme','Lisses ou bouclés ?','Choisis un outil en bas, puis passe-le sur les cheveux.','dos','v'],
 ['coiffer','Choisis la coiffure','Touche une coiffure en bas pour l’essayer.','coif',''],
 ['brushing','Fais le brushing','Passe la brosse et le sèche-cheveux sur toutes les mèches.','dos','v'],
+['frange','Égalise sa frange','Passe les ciseaux partout sur sa frange.','vis','o'],
 ['barbe','Taille la barbe','Choisis un style, puis passe la tondeuse sur ses joues.','vis','o'],
 ['tenue','Choisis la tenue','Touche une tenue, puis sa couleur.','plein',''],
 ['rubans','Ajoute un accessoire','Touche un accessoire, puis sa couleur.','coif','']];
@@ -79,13 +80,20 @@ influ:[0,()=>['demeler','couleur','forme','coiffer','rubans'],['Je te filme pour
 star:[0,()=>['demeler',...SOIN,'secher','couper','couleur','forme','coiffer','rubans','tenue'],['J’ai un tapis rouge dans une heure. Pas d’erreur.','Tu sais qui je suis, j’espère ?']]});
 Object.assign(RDV,{
 racines:[0,()=>['demeler','couleur',...BAIN,'brushing'],['Refais-moi mes racines, on voit ma vraie couleur !','Aïe, mes racines se voient… Tu me les refais ?','J’adore ma couleur, mais mes racines ont repoussé !']],
+degorge:[0,()=>['demeler','couleur',...BAIN,'brushing'],['Ma couleur a dégorgé, regarde comme elle est pâle… Tu me la ravives ?','Trop de shampoings, ma couleur est toute délavée !']],
+regret:[0,()=>['demeler','couleur','brushing'],['Je regrette un peu… Je veux retrouver ma couleur naturelle.','Ma mère a crié en voyant ma couleur. On revient au naturel ?']],
+comme:[0,()=>['demeler',...BAIN,'brushing','coiffer','rubans'],['Comme la dernière fois, s’il te plaît !','La même coiffure que la dernière fois. Tu te souviens ?']],
+gjour:[0,()=>['demeler',...BAIN,'forme','coiffer','rubans'],['Je me marie aujourd’hui, et c’est toi que je veux !']],
+copine:[0,()=>['demeler','couleur','coiffer','rubans'],['']],
+frange:[2,()=>['demeler','frange','brushing'],['J’ai coupé ma frange moi-même… Au secours !','Ne rigole pas. J’ai suivi un tuto pour couper ma frange.']],
+photo:[3,()=>['demeler','couleur','coiffer','rubans'],['Je veux exactement ça ! Regarde ma photo.','J’ai trouvé cette photo, tu peux me faire pareil ?']],
 look:[2,()=>['demeler','coiffer','rubans','tenue'],['Relooke-moi de la tête aux pieds !']],
 hcoupe:[0,()=>['demeler',...BAIN,'couper','secher','coiffer','barbe'],['Une coupe et la barbe, comme d’habitude.','Rafraîchis-moi tout ça !']],
 hrapide:[0,()=>['demeler','couper','coiffer'],['Juste une petite coupe, je suis pressé.']],
 hbarbe:[0,()=>['barbe'],['Ma barbe part dans tous les sens…','Je viens juste pour la barbe.']],
 hcouleur:[0,()=>['demeler','couleur','coiffer'],['Je veux changer de couleur, ose !']],
 hlibre:[0,()=>['demeler','couper','couleur','coiffer','barbe'],['Fais ce que tu veux, je te fais confiance !','Carte blanche ! Étonne-moi.']]});
-const RDVN={pointes:'Juste les pointes',brushing:'Brushing',coupe:'Coupe',soin:'Soin',couleur:'Couleur',meches:'Mèches',balayage:'Balayage',racines:'Racines',soiree:'Soirée',express:'Coiffure express',surprise:'Carte blanche',totale:'La totale',gomme:'Chewing-gum',rate:'Couleur ratée',indice:'Devinette',theme:'Événement',mariee:'Mariée',influ:'Influenceuse',star:'Star',look:'Relooking',hcoupe:'Coupe et barbe',hrapide:'Coupe homme',hbarbe:'Barbe',hcouleur:'Couleur homme',hlibre:'Carte blanche homme'};
+const RDVN={pointes:'Juste les pointes',brushing:'Brushing',coupe:'Coupe',soin:'Soin',couleur:'Couleur',meches:'Mèches',balayage:'Balayage',racines:'Racines',degorge:'Couleur ravivée',regret:'Retour au naturel',frange:'Frange ratée',photo:'La photo',comme:'Comme la dernière fois',copine:'La copine',gjour:'Le grand jour',soiree:'Soirée',express:'Coiffure express',surprise:'Carte blanche',totale:'La totale',gomme:'Chewing-gum',rate:'Couleur ratée',indice:'Devinette',theme:'Événement',mariee:'Mariée',influ:'Influenceuse',star:'Star',look:'Relooking',hcoupe:'Coupe et barbe',hrapide:'Coupe homme',hbarbe:'Barbe',hcouleur:'Couleur homme',hlibre:'Carte blanche homme'};
 const VIP={mariee:['Mariée',2],influ:['Influenceuse',3],star:['Star',4]};
 const INDICES=[
 {t:'Je veux ressembler à un coucher de soleil.',col:['Roux','Rose','Corail','Rouge'],sty:['lache','demi','flou','queue'],rub:['Jaune','Rouge','Rose']},
