@@ -2,7 +2,7 @@
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
 ren.outputEncoding=THREE.LinearEncoding;ren.toneMapping=THREE.NoToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.5,80);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,2,70);
 const M=(c,r=.6,m=0,o={})=>new THREE.MeshStandardMaterial({color:LIN(c),roughness:r,metalness:m,...o});
 {const e=new THREE.Scene();e.add(new THREE.Mesh(new THREE.BoxGeometry(20,12,20),new THREE.MeshBasicMaterial({color:new THREE.Color(.34,.28,.29),side:THREE.BackSide})));
  for(const[x,y,z,w,h,i]of[[0,5.8,0,7,7,3.4],[-9.8,1.5,2,3,8,3.6],[-9.8,1.5,-3,3,8,3.6],[9.8,2,3,4,6,1.7],[2,2,9.8,4,6,2.2]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i*.97,i*.92),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)}
@@ -36,7 +36,7 @@ const ga=(x,y,cx,cy,sx,sy)=>exp(-(((x-cx)/sx)**2)-(((y-cy)/sy)**2));
   if(dz>.1){const a=abs(X);Z+=.115*ga(X,Y,0,-.27,.08,.075)+.045*ga(X,Y,0,-.10,.06,.2)+.04*(ga(a,Y,.09,-.30,.05,.05))-.05*ga(a,Y,.33,0,.2,.13)+.03*ga(a,Y,.31,.18,.22,.06)+.034*ga(X,Y,0,-.522,.13,.035)+.046*ga(X,Y,0,-.606,.11,.04)+.02*ga(X,Y,0,-.56,.2,.1)-.022*ga(X,Y,0,-.72,.12,.04)+.06*ga(X,Y,0,-.87,.17,.10)+.05*ga(a,Y,.44,-.32,.2,.17)}
   p.setXYZ(i,X,Y,Z);uv.setXY(i,X/2+.5,dz<-.1?.004:Y/2.4+.5)}
  g.computeVertexNormals();mesh(g,faceM,body);
- const c=g.clone(),ix=g.index.array,o=[];for(let i=0;i<ix.length;i+=3)if(q[ix[i]]&&q[ix[i+1]]&&q[ix[i+2]])o.push(ix[i],ix[i+1],ix[i+2]);c.setIndex(o);const cp=c.attributes.position;for(let i=0;i<cp.count;i++)cp.setXYZ(i,cp.getX(i)*1.022,cp.getY(i)*1.022,cp.getZ(i)*1.022);mesh(c,capM,body)}
+ const c=g.clone(),ix=g.index.array,o=[];for(let i=0;i<ix.length;i+=3)if(q[ix[i]]&&q[ix[i+1]]&&q[ix[i+2]])o.push(ix[i],ix[i+1],ix[i+2]);c.setIndex(o);const cp=c.attributes.position;for(let i=0;i<cp.count;i++)cp.setXYZ(i,cp.getX(i)*1.045,cp.getY(i)*1.045,cp.getZ(i)*1.045);mesh(c,capM,body)}
 const boul=M('#c8152f',.15),citM=M('#f0761e',.45),rosM=M('#ff9dbb',.7),ongM=M('#ff3f7f',.15),gold=M('#e9b44c',.25,1),silver=M('#dfe3ea',.18,1);
 for(const s of[-1,1]){const e=mesh(sph(.16),skinM,body,s*.79,-.12,-.04);e.scale.set(.45,1.1,.75);mesh(new THREE.TorusGeometry(.085,.017,8,24),gold,body,s*.82,-.36,-.02)}
 mesh(loft([[-.55,.42,.42,-.16],[-1.1,.33,.33,-.14],[-1.45,.35,.34,-.12],[-1.66,.52,.40,-.08],[-1.86,.98,.45,-.05],[-2.12,1.11,.49,-.02],[-2.5,1.02,.5]]),skinM,corps);
@@ -253,8 +253,8 @@ const mx=(a,b)=>'#'+c.clone().lerp(new THREE.Color(a),b).getHexString();
 ren.extensions.get('EXT_color_buffer_float');ren.extensions.get('EXT_color_buffer_half_float');
 const W2=ren.capabilities.isWebGL2;let HF=W2?THREE.HalfFloatType:THREE.UnsignedByteType;
 {const t=new THREE.WebGLRenderTarget(8,8,{type:HF}),g=ren.getContext();ren.setRenderTarget(t);if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)HF=THREE.UnsignedByteType;ren.setRenderTarget(null);t.dispose()}
-const HDR=HF===THREE.HalfFloatType,RT=new THREE.WebGLRenderTarget(768,768,{type:HF});mirM.uniforms.t.value=RT.texture;const vc=new THREE.PerspectiveCamera();
-const mainRT=W2?new THREE.WebGLMultisampleRenderTarget(4,4,{type:HF}):new THREE.WebGLRenderTarget(4,4,{type:HF}),bA=[0,1,2].map(()=>[0,1].map(()=>new THREE.WebGLRenderTarget(4,4,{type:HF,depthBuffer:false})));
+const HDR=HF===THREE.HalfFloatType,RT=new THREE.WebGLRenderTarget(768,768,{type:HF,stencilBuffer:true});mirM.uniforms.t.value=RT.texture;const vc=new THREE.PerspectiveCamera();
+const mainRT=W2?new THREE.WebGLMultisampleRenderTarget(4,4,{type:HF,stencilBuffer:true}):new THREE.WebGLRenderTarget(4,4,{type:HF,stencilBuffer:true}),bA=[0,1,2].map(()=>[0,1].map(()=>new THREE.WebGLRenderTarget(4,4,{type:HF,depthBuffer:false})));
 const qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),qs=new THREE.Scene(),qm=new THREE.Mesh(new THREE.PlaneGeometry(2,2));qm.frustumCulled=false;qs.add(qm);
 const QV='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',pass=(u,f)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:QV,fragmentShader:'varying vec2 v;'+f,depthTest:false,depthWrite:false});
 const pB=pass({t:{value:null},d:{value:new THREE.Vector2()}},'uniform sampler2D t;uniform vec2 d;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i-(i/2)*2)-.5,float(i/2)-.5)*2.*d;vec3 s=min(texture2D(t,v+o).rgb,vec3(6.));float l=max(s.r,max(s.g,s.b));c+=s*smoothstep(1.75,3.,l);}gl_FragColor=vec4(c*.25,1.);}'),
@@ -270,5 +270,5 @@ function draw(cm,w,h,target=null){if(mainRT.width!==w||mainRT.height!==h){mainRT
   let src=mainRT;bA.forEach(([x,y],i)=>{if(!i){pB.uniforms.t.value=src.texture;pB.uniforms.d.value.set(1/w,1/h);go(pB,x)}else{pG.uniforms.t.value=src.texture;pG.uniforms.d.value.set(.5/x.width,0);go(pG,x)}
     pG.uniforms.t.value=x.texture;pG.uniforms.d.value.set(1.3/x.width,0);go(pG,y);pG.uniforms.t.value=y.texture;pG.uniforms.d.value.set(0,1.3/x.height);go(pG,x);src=x});
   const u=pF.uniforms;u.t.value=mainRT.texture;u.a.value=bA[0][0].texture;u.b.value=bA[1][0].texture;u.c.value=bA[2][0].texture;go(pF,target);ren.setRenderTarget(null);ren.shadowMap.autoUpdate=sh}
-function mirror(){const z=-5.7;vc.fov=36;vc.aspect=1;const p=cam.position;vc.position.set(p.x,p.y,2*z-p.z);vc.up.set(0,1,0);vc.lookAt(0,MY,z);const d=p.z-z;vc.fov=2*Math.atan((MR+.3)/d*1.12)*180/PI;vc.near=1;vc.far=60;vc.updateProjectionMatrix();vc.updateMatrixWorld();mirM.uniforms.m.value.multiplyMatrices(vc.projectionMatrix,vc.matrixWorldInverse);
+function mirror(){const z=-5.7;vc.fov=36;vc.aspect=1;const p=cam.position;vc.position.set(p.x,p.y,2*z-p.z);vc.up.set(0,1,0);vc.lookAt(0,MY,z);const d=p.z-z;vc.fov=2*Math.atan((MR+.3)/d*1.12)*180/PI;vc.near=3;vc.far=60;vc.updateProjectionMatrix();vc.updateMatrixWorld();mirM.uniforms.m.value.multiplyMatrices(vc.projectionMatrix,vc.matrixWorldInverse);
   wallS.visible=false;const v=TO.visible;TO.visible=false;const s=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;ren.setRenderTarget(RT);ren.clear();ren.render(scene,vc);ren.setRenderTarget(null);wallS.visible=true;TO.visible=v;ren.shadowMap.autoUpdate=s}
