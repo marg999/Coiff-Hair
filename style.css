@@ -4,7 +4,7 @@
 :root{color-scheme:light;--main:#e8356d;--soft:#ffe6ec;--ink:#3b1230}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:#f3c6cf;color:var(--ink);font:700 16px/1.35 Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+body{margin:0;background-color:#e8356d;color:var(--ink);font:700 16px/1.35 Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 .t,h1,h2{font:400 26px/1.08 "Lilita One",Nunito,sans-serif;margin:0}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
@@ -17,7 +17,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;max-width:640px;margin:auto}
 #hud button,#hud input,#bas{pointer-events:auto}
-#top{margin-top:env(safe-area-inset-top,0px);display:flex;gap:8px;align-items:center;padding:10px 12px}
+#top{display:flex;gap:8px;align-items:center;padding:10px 12px}
 .ic{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}.ic svg{width:24px;height:24px}.ic img{width:46px;height:46px;object-fit:cover}
 #jour{flex:1;text-align:center;color:var(--ink);font-size:22px;white-space:nowrap}
 #or{background:#fff;border-radius:23px;height:46px;padding:0 14px 0 8px;display:flex;align-items:center;gap:6px;font-weight:800}
@@ -56,3 +56,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 #ouv{position:fixed;inset:0;z-index:9;background:#e8356d;color:#fff;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;transition:opacity .5s}#ouv svg{width:min(82vw,460px);height:auto}#ouv.fin{opacity:0;pointer-events:none}
 @media(max-height:640px){#cons p{font-size:14px}.go{min-height:46px}}
 @media(prefers-reduced-motion:reduce){.puls,.plus,#bulle{animation:none}}
+
+/* iPhone, jeu installé : la bande de l'heure prend la couleur du décor, sans flou ni barre en bas */
+html{background-color:#e8356d}
+#edge{position:fixed;left:0;right:0;top:0;height:12px;z-index:30;pointer-events:none;overflow:hidden;color:transparent;background-color:#e8356d;-webkit-background-clip:text;background-clip:text}
+#bas{box-shadow:0 80px 0 #fff}
+@media(display-mode:standalone){html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}}
