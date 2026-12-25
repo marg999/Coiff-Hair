@@ -43,7 +43,7 @@ function marche(k,L,off,fr,bac,cu,O){const ds=L/(SN-1),f0=1+off*.4;let p=[k.x*EX
   for(let j=0;j<SN;j++){const t=j/(SN-1);O[j*3]=p[0];O[j*3+1]=p[1];O[j*3+2]=p[2];
     let gx=0,gy=-1,gz=0;
     if(bac){gx=k.vx*.5;gy=.75;gz=-.55}else if(fr){gx=k.x*.15;gz=-.1}
-    else{if(p[1]>-1.55){gz=-.2;if(p[2]>.02&&abs(p[0])<.95){gx=k.sg*(p[2]>.3?1.1:.5);gz=-.75}}else{gx=k.vx*.05;if(p[2]>-.35&&tz<.4)gz=-.35}gx+=(p[0]>0?1:-1)*cu*.14*(1-t)}
+    else{if(p[1]>-1.55){gz=-.2;if(p[2]>.02&&abs(p[0])<.95){gx=k.sg*(p[2]>.3?1.1:.5);gz=-.75}}else{gx=k.vx*.05;if(p[2]>-.35&&tz<.4)gz=-.35}gx+=clamp(p[0]/1.1,-1,1)*cu*.14*(1-t);if(p[1]<-1.2&&p[2]<0)gx+=(k.x*1.25-p[0])*.16}
     const c=j*ds<.5?.5:.62;d[0]=d[0]*c+gx*.5;d[1]=d[1]*c+gy*.5;d[2]=d[2]*c+gz*.5;const l=Math.hypot(d[0],d[1],d[2])||1;d[0]/=l;d[1]/=l;d[2]/=l;
     p[0]+=d[0]*ds;p[1]+=d[1]*ds;p[2]+=d[2]*ds;hit(p,off,H.cape);
     if(bac){if(p[2]<-1.35+k.r*.3)p[2]=-1.35+k.r*.3;const dx=p[0],dy=p[1]-2.9,l2=Math.hypot(dx,dy),rm=2.55-k.r*.3;if(dy>0&&l2>rm){p[0]=dx/l2*rm+k.vx*.05;p[1]=2.9+dy/l2*rm;d[0]=k.sg*.8;d[1]=-.2}}}
@@ -114,7 +114,7 @@ const colC={},lin=h=>colC[h]||(colC[h]=LIN(h));
 const CA=[...Array(KV)].map((_,q)=>[cos(q/KV*2*PI),sin(q/KV*2*PI)]);
 function write(i){
   const k=K[i],s=H.st[i],st=styleOf(k)[0],o=i*SN*3,mk=s.msk?lin(s.msk):null,L=total(k,s);if(s.bal&&st!=='fr')repos(i);
-  let hw=(st==='hom'?L<.2?.12:clamp(L/.45,.35,1):1)*(st==='box'?.034:st==='cour'?.055:st==='hom'?.062:st==='afro'?.13:st==='braid'||st==='afr'?.060:st==='meche'?.05:st==='bun'?.066:st==='fr'?.066:.088)*(s.wet?.74:1)*(1-.2*s.curl),hh=st==='lache'||st==='fr'||st==='meche'?.028:.04;const cvx=st==='lache'?s.curl:0,dsx=L*(1-.22*cvx)/(SN-1),hel=clamp((cvx-.3)*2.2,0,1);
+  let hw=(st==='hom'?L<.2?.12:clamp(L/.45,.35,1):1)*(st==='box'?.034:st==='cour'?.055:st==='hom'?.062:st==='afro'?.13:st==='braid'||st==='afr'?.060:st==='meche'?.05:st==='bun'?.066:st==='fr'?.066:.088)*(s.wet?.74:1)*(st==='lache'?1+.30*s.curl:1-.2*s.curl),hh=st==='lache'||st==='fr'||st==='meche'?.028:.04;const cvx=st==='lache'?s.curl:0,dsx=L*(1-.22*cvx)/(SN-1),hel=clamp((cvx-.3)*2.2,0,1);
   for(let j=0;j<SN;j++){
     const w=o+j*3,a=o+max(0,j-1)*3,b=o+min(SN-1,j+1)*3,x=P[w],y=P[w+1],z=P[w+2];
     let tx=P[b]-P[a],ty=P[b+1]-P[a+1],tz=P[b+2]-P[a+2],l=Math.hypot(tx,ty,tz)||1;tx/=l;ty/=l;tz/=l;
@@ -125,17 +125,19 @@ function write(i){
     const cf=t*7,c0=cf|0,c1=min(7,c0+1),ct=cf-c0,CB=s.bal?s.cb:s.c,A0=lin(CB[c0]),A1=lin(CB[c1]);let r=A0.r+(A1.r-A0.r)*ct,g=A0.g+(A1.g-A0.g)*ct,bl=A0.b+(A1.b-A0.b)*ct;
     if(s.bal&&st!=='fr'){const e0=debutB(k,s),q0=max(e0,c0),q1=max(e0,c1),am=(s.c[q0]===s.bal?1:0)*(1-ct)+(s.c[q1]===s.bal?1:0)*ct,Z=max(.5,s.len*LMAX*(1-.22*s.curl)),D=(RY[i*SN+j]+1.0+Z)/Z+(k.r-.5)*.10,m=am*ss(.86,.30,D);if(m>0){const B=lin(s.bal);r+=(B.r-r)*m;g+=(B.g-g)*m;bl+=(B.b-bl)*m}}
     const mq=mk?min(1,ring(s,'msk',cf)):0,wt=ring(s,'wet',cf);if(mq>0){const m=mq*.86;r+=(mk.r-r)*m;g+=(mk.g-g)*m;bl+=(mk.b-bl)*m}
+    if(FH)FH.colr(i,j,r,g,bl,wt*(1-mq),mq);
     for(let q=0;q<KV;q++){const v=(i*SN+j)*KV+q,v3=v*3,ca=CA[q][0],sa=CA[q][1];
       gP[v3]=x+bx*ca*W+nx*sa*h;gP[v3+1]=y+by*ca*W+ny*sa*h;gP[v3+2]=z+bz*ca*W+nz*sa*h;
       const mx=(bx*ca*.45+nx*sa)*(1-vm)+ox/ol*vm,my=(by*ca*.45+ny*sa)*(1-vm)+oy/ol*vm,mz=(bz*ca*.45+nz*sa)*(1-vm)+oz/ol*vm,ml=Math.hypot(mx,my,mz)||1;gN[v3]=mx/ml;gN[v3+1]=my/ml;gN[v3+2]=mz/ml;
       gT[v3]=tx;gT[v3+1]=ty;gT[v3+2]=tz;gC[v3]=r;gC[v3+1]=g;gC[v3+2]=bl;gS[v*4+1]=wt*(1-mq);gS[v*4+2]=k.sh*(.8+.2*k.r)*ao;gS[v*4+3]=mq;gW[v]=st==='bun'||st==='fr'||st==='hom'||st==='afro'||st==='cour'||s.rol?0:t*t*L*(st==='braid'||st==='afr'?.5:1)}
   }
+  if(FH)FH.row(i,st,L,s);
 }
 const dirty=i=>{live[i]=2};
 function refresh(all,snapNow){avgLen=H.st.reduce((a,s)=>a+s.len,0)/N;for(const k in A)mkcl(k);for(let i=0;i<N;i++){compute(i);live[i]=2}if(snapNow){P.set(Q)}}
 function touch(i,now){compute(i);live[i]=2;if(now){const o=i*SN*3;for(let j=0;j<SN*3;j++)P[o+j]=Q[o+j]}}
 function tickHair(dt){let any=0;const f=1-exp(-dt*9);for(let i=0;i<N;i++){if(!live[i])continue;any=1;const o=i*SN*3;let m=0;for(let j=0;j<SN*3;j++){const d=Q[o+j]-P[o+j];P[o+j]+=d*f;if(abs(d)>m)m=abs(d)}if(m<.004){for(let j=0;j<SN*3;j++)P[o+j]=Q[o+j];live[i]=0}write(i)}
-  if(any)for(const n of['position','normal','aT','aC','aS','aW'])hg.attributes[n].needsUpdate=true;return any}
+  if(any){if(FH){hg.attributes.position.needsUpdate=true;FH.envoi()}else for(const n of['position','normal','aT','aC','aS','aW'])hg.attributes[n].needsUpdate=true}return any}
 const hairMat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uT:{value:0},uL:{value:new THREE.Vector3(.4,.75,.6).normalize()},uG:{value:0},uSw:{value:1}},
 vertexShader:`attribute vec3 aT,aC;attribute vec2 aU;attribute vec4 aS;attribute float aW,aB;varying vec3 vN,vT,vC,vP;varying vec2 vU;varying vec4 vS;uniform float uT,uSw;
 void main(){vec3 p=position;p.x+=sin(uT*1.3+aS.x*2.+p.y*.35)*.012*aW*uSw;p.z+=cos(uT*1.05+aS.x*3.)*.006*aW*uSw;vec4 w=modelMatrix*vec4(p,1.);vP=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vT=normalize(mat3(modelMatrix)*aT);vC=aC;vU=aU;vS=aS;vec4 e=viewMatrix*w;gl_Position=projectionMatrix*e;e.z+=aB*.16;vec4 q=projectionMatrix*e;gl_Position.z=q.z/q.w*gl_Position.w;}`,

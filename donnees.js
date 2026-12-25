@@ -78,13 +78,14 @@ mariee:[0,()=>['demeler',...SOIN,'secher','forme','coiffer','rubans'],['Je me ma
 influ:[0,()=>['demeler','couleur','forme','coiffer','rubans'],['Je te filme pour mes deux millions d’abonnés !','Fais-moi un look qui fera le buzz.']],
 star:[0,()=>['demeler',...SOIN,'secher','couper','couleur','forme','coiffer','rubans','tenue'],['J’ai un tapis rouge dans une heure. Pas d’erreur.','Tu sais qui je suis, j’espère ?']]});
 Object.assign(RDV,{
+racines:[0,()=>['demeler','couleur',...BAIN,'brushing'],['Refais-moi mes racines, on voit ma vraie couleur !','Aïe, mes racines se voient… Tu me les refais ?','J’adore ma couleur, mais mes racines ont repoussé !']],
 look:[2,()=>['demeler','coiffer','rubans','tenue'],['Relooke-moi de la tête aux pieds !']],
 hcoupe:[0,()=>['demeler',...BAIN,'couper','secher','coiffer','barbe'],['Une coupe et la barbe, comme d’habitude.','Rafraîchis-moi tout ça !']],
 hrapide:[0,()=>['demeler','couper','coiffer'],['Juste une petite coupe, je suis pressé.']],
 hbarbe:[0,()=>['barbe'],['Ma barbe part dans tous les sens…','Je viens juste pour la barbe.']],
 hcouleur:[0,()=>['demeler','couleur','coiffer'],['Je veux changer de couleur, ose !']],
 hlibre:[0,()=>['demeler','couper','couleur','coiffer','barbe'],['Fais ce que tu veux, je te fais confiance !','Carte blanche ! Étonne-moi.']]});
-const RDVN={pointes:'Juste les pointes',brushing:'Brushing',coupe:'Coupe',soin:'Soin',couleur:'Couleur',meches:'Mèches',balayage:'Balayage',soiree:'Soirée',express:'Coiffure express',surprise:'Carte blanche',totale:'La totale',gomme:'Chewing-gum',rate:'Couleur ratée',indice:'Devinette',theme:'Événement',mariee:'Mariée',influ:'Influenceuse',star:'Star',look:'Relooking',hcoupe:'Coupe et barbe',hrapide:'Coupe homme',hbarbe:'Barbe',hcouleur:'Couleur homme',hlibre:'Carte blanche homme'};
+const RDVN={pointes:'Juste les pointes',brushing:'Brushing',coupe:'Coupe',soin:'Soin',couleur:'Couleur',meches:'Mèches',balayage:'Balayage',racines:'Racines',soiree:'Soirée',express:'Coiffure express',surprise:'Carte blanche',totale:'La totale',gomme:'Chewing-gum',rate:'Couleur ratée',indice:'Devinette',theme:'Événement',mariee:'Mariée',influ:'Influenceuse',star:'Star',look:'Relooking',hcoupe:'Coupe et barbe',hrapide:'Coupe homme',hbarbe:'Barbe',hcouleur:'Couleur homme',hlibre:'Carte blanche homme'};
 const VIP={mariee:['Mariée',2],influ:['Influenceuse',3],star:['Star',4]};
 const INDICES=[
 {t:'Je veux ressembler à un coucher de soleil.',col:['Roux','Rose','Corail','Rouge'],sty:['lache','demi','flou','queue'],rub:['Jaune','Rouge','Rose']},
@@ -102,7 +103,7 @@ halloween:{nom:'Halloween',t:'Je vais à une fête d’Halloween, fais-moi peur 
 defile:{nom:'Défilé de mode',t:'Je défile dans une heure, ose tout !',col:['Bleu','Turquoise','Argent','Rose'],sty:['queue','chignon','tresse','africaine'],rub:['Noir','Blanc','Bleu'],pal:['#1b1620','#e9b44c','#ffffff','#1b1620']}};
 const NIV=[[0,'Petit salon'],[30,'Salon de quartier'],[80,'Salon branché'],[150,'Salon réputé'],[240,'Salon de stars'],[360,'Palace de la coiffure']];
 const GAIN={2:'la tresse africaine, les space buns et les mariées',3:'le chignon flou et les influenceuses',4:'la couronne tressée et les stars',5:'encore plus de stars',6:'le titre suprême'};
-const CTN={tout:'Tout',meches:'Mèches',balayage:'Balayage'};
+const CTN={tout:'Tout',meches:'Mèches',balayage:'Balayage',racines:'Racines'};
 const lab=(a,k)=>a.find(x=>x[0]===k||x[1]===k);
 const KEY='coiffhair3d';
 let S={nom:'',logo:'ciseaux',th:0,av:{skin:SKIN[1],col:COL[2][1],sty:'chignon',rob:'#3b1230',frange:1},son:1,mus:1,or:0,rep:null,file:[],sel:0,fid:{},out:{},emp:[],vu:{sty:{},col:{},ty:{},orn:{}},serie:0,mix:'m',nb:0,nj:0,jour:1,own:[],album:[],open:0,cl:null,step:-1,face:''};
